@@ -154,7 +154,7 @@
   .toast.on{transform:translateX(-50%) translateY(0)}
 
 
-  /* áudio da vó */
+  /* áudio da Vovó */
   .vovo{max-width:1200px;margin:0 auto 40px;padding:0 5vw}
   .vovo-box{display:flex;align-items:center;gap:20px;background:var(--amarelo);border-radius:24px;padding:20px 26px;box-shadow:0 8px 0 #e0b400;flex-wrap:wrap}
   .vovo-box img{width:clamp(170px,22vw,240px);aspect-ratio:3/4;height:auto;border-radius:18px;object-fit:cover;object-position:center 30%;border:6px solid #fff;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.2)}
@@ -309,11 +309,11 @@
 
 <section class="vovo">
   <div class="vovo-box" id="vovoBox">
-    <button class="play" data-play aria-label="Ouvir a vó">▶</button>
-    <div class="vovo-foto"><img src="img/vei2.jpg" alt="O cabelo que a vó analisou"><span class="carimbo">ANALISADO PELA VÓ 👵</span></div>
+    <button class="play" data-play aria-label="Ouvir a Vovó">▶</button>
+    <div class="vovo-foto"><img src="img/vei2.jpg" alt="O cabelo que a Vovó analisou"><span class="carimbo">ANALISADO PELA VOVÓ 👵</span></div>
     <div>
-      <h2>🔊 A VÓ DEU O PARECER TÉCNICO</h2>
-      <p>Ouça o que a vó achou do cabelo do Véi. Laudo oficial da família.</p>
+      <h2>🔊 A VOVÓ DEU O PARECER TÉCNICO</h2>
+      <p>Ouça o que a Vovó achou do cabelo do Véi. Laudo oficial da família.</p>
     </div>
     <div class="onda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
@@ -376,7 +376,7 @@
     <p>Documentação oficial do avanço da fronteira capilar.</p>
   </div>
   <div class="ad">
-    <figure><span class="label">ANTES</span><img src="img/vei2.jpg" alt="Véi antes"><button class="play play-foto" data-play aria-label="Ouvir a vó">▶</button><span class="balao">aperta e ouve a vó 👵</span><figcaption>Ainda havia esperança. E um topete.</figcaption></figure>
+    <figure><span class="label">ANTES</span><img src="img/vei2.jpg" alt="Véi antes"><button class="play play-foto" data-play aria-label="Ouvir a Vovó">▶</button><span class="balao">aperta e ouve a Vovó 👵</span><figcaption>Ainda havia esperança. E um topete.</figcaption></figure>
     <figure><span class="label">AGORA</span><img src="img/vei1.jpg" alt="Véi agora"><figcaption>A mão segurando o que resta. Ajude.</figcaption></figure>
     <figure class="meta-fig"><span class="label ouro">✨ 🎯 OBJETIVO (R$ 15 MIL) ✨</span><img src="img/vei-depois.png" alt="O Véi depois, com cabelo"></figure>
   </div>
@@ -421,7 +421,7 @@
 </footer>
 
 <div class="toast" id="toast"></div>
-<button class="play flutua" data-play aria-label="Ouvir a vó">👵</button>
+<button class="play flutua" data-play aria-label="Ouvir a Vovó">👵</button>
 <audio id="audioVovo" preload="auto"><source src="audio/vovo.mp3" type="audio/mpeg"></audio>
 
 <script>
@@ -460,7 +460,7 @@
     'Sua doação foi convertida em 1 (um) fio. Use com sabedoria 🧙',
     'A NASA perdeu o ponto de referência na testa do Véi 🛰️',
     'Alerta: risco de o Véi precisar de pente de novo 🚨',
-    'A vó aprovou sua doação 👵👍',
+    'A Vovó aprovou sua doação 👵👍',
     'Fio implantado com sucesso. Nome dele: Jorge 🧔',
     'Os aviões já não confundem mais a testa com pista ✈️🚫',
     'Você acaba de devolver 0,25% da autoestima do Véi 💅',
@@ -526,7 +526,7 @@
   document.getElementById('mosaico').innerHTML =
     Array.from({length:48},(_,i)=>`<img src="${fotos[i%3]}" alt="">`).join('');
 
-  // áudio da vó
+  // áudio da Vovó
   const audio = document.getElementById('audioVovo');
   const botoes = document.querySelectorAll('[data-play]');
   const box = document.getElementById('vovoBox');
@@ -535,7 +535,7 @@
     box.classList.toggle('tocando-on', tocando);
   }
   botoes.forEach(b => b.onclick = () => {
-    if(audio.paused){ audio.currentTime = audio.ended ? 0 : audio.currentTime; audio.play().catch(()=>{ toast.textContent='A vó ainda não mandou o áudio 👵'; toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'),2500); }); }
+    if(audio.paused){ audio.currentTime = audio.ended ? 0 : audio.currentTime; audio.play().catch(()=>{ toast.textContent='A Vovó ainda não mandou o áudio 👵'; toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'),2500); }); }
     else audio.pause();
   });
   audio.onplay = () => { estado(true); chuva(15); };
