@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaquinha do Véi — Razões para Implantar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#0f7a4a; --verde2:#14a35f; --amarelo:#ffd23f; --rosa:#ff5c8a;
+    --pele:#f6d7b8; --tinta:#1d1d1f; --fundo:#fffaf0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;background:var(--fundo);color:var(--tinta);overflow-x:hidden}
+  h1,h2,h3,.logo{font-family:'Baloo 2',cursive}
+
+  /* faixa de aviso */
+  .marquee{background:var(--tinta);color:var(--amarelo);font-weight:900;white-space:nowrap;overflow:hidden;padding:8px 0;font-size:14px}
+  .marquee span{display:inline-block;animation:scroll 22s linear infinite;padding-left:100%}
+  @keyframes scroll{to{transform:translateX(-100%)}}
+
+  /* header */
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;background:#fff;border-bottom:3px solid var(--verde);position:sticky;top:0;z-index:10}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--verde)}
+  .logo svg{width:62px;height:62px;transition:transform .3s}
+  .logo:hover svg{transform:rotate(-12deg) scale(1.1)}
+  .logo-txt{line-height:.9}
+  .logo-txt b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .logo-txt small{font-size:15px;font-weight:700;color:var(--rosa)}
+  .btn{display:inline-block;background:var(--verde2);color:#fff;font-weight:900;border:none;border-radius:999px;padding:12px 26px;font-size:16px;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 var(--verde);transition:transform .1s}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--verde)}
+  .btn.rosa{background:var(--rosa);box-shadow:0 4px 0 #c43262}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:50px 5vw 40px;max-width:1200px;margin:auto}
+  .tag{display:inline-block;background:var(--amarelo);font-weight:900;padding:4px 14px;border-radius:999px;font-size:13px;transform:rotate(-2deg)}
+  .hero h1{font-size:clamp(38px,5.5vw,68px);line-height:.95;margin:14px 0;color:var(--verde)}
+  .hero h1 em{font-style:normal;color:var(--rosa);position:relative}
+  .hero p.lead{font-size:19px;line-height:1.5;margin-bottom:22px}
+  .foto-hero{position:relative;padding:10px}
+  .foto-wrap{position:relative;transform:rotate(2deg);border-radius:28px;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.18);overflow:hidden;background:#fff}
+  .foto-wrap img{width:100%;display:block}
+  .zona{position:absolute;inset:0;width:100%;height:100%;cursor:help}
+  .zona .area{fill:rgba(255,40,80,.18);stroke:#ff2850;stroke-width:7;stroke-dasharray:22 14;animation:formiga 1s linear infinite,piscaArea 1.6s ease-in-out infinite}
+  .zona .scan{fill:url(#gradScan);animation:scan 2.4s ease-in-out infinite}
+  .zona .entTxt text{font:900 34px 'Nunito',sans-serif;fill:#fff;stroke:#c4002f;stroke-width:8px;paint-order:stroke}
+  .zona .entTxt2{font:900 30px 'Nunito',sans-serif;fill:#fff;stroke:#1d1d1f;stroke-width:6px;paint-order:stroke}
+  .zona .regua{stroke:#ffd23f;stroke-width:6}
+  .zona .reguaTxt{font:900 34px 'Nunito',sans-serif;fill:#1d1d1f}
+  .zona .brilhoTesta{animation:reluz 2s ease-in-out infinite;transform-origin:560px 150px}
+  @keyframes formiga{to{stroke-dashoffset:-72}}
+  @keyframes piscaArea{50%{fill:rgba(255,40,80,.38)}}
+  @keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(300px)}}
+  @keyframes reluz{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+  .etq{position:absolute;font-weight:900;font-size:clamp(11px,1.3vw,15px);padding:6px 12px;border-radius:10px;white-space:nowrap;z-index:3;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+  .etq.perigo{top:-6px;left:50%;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(-45deg,#ffd23f 0 14px,#1d1d1f 14px 28px);color:#fff;font-size:clamp(14px,1.8vw,20px);padding:8px 16px;border:3px solid #1d1d1f;text-shadow:0 0 4px #000,0 0 4px #000;animation:pula 1.2s ease-in-out infinite}
+  .etq.e1{top:36%;left:-5%;background:var(--rosa);color:#fff;transform:rotate(-8deg)}
+  .etq.e2{top:30%;right:-4%;background:#fff;color:var(--tinta);transform:rotate(6deg)}
+  .etq.e3{top:7%;right:-5%;background:var(--verde2);color:#fff;transform:rotate(-4deg)}
+  .laudo{position:absolute;bottom:4%;right:2%;background:rgba(29,29,31,.88);color:#fff;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;z-index:3;transform:rotate(2deg);line-height:1.5}
+  .laudo b{color:var(--amarelo)}
+  .laudo .medidor{height:8px;background:#444;border-radius:4px;overflow:hidden;margin-top:4px}
+  .laudo .medidor i{display:block;height:100%;width:87%;background:linear-gradient(90deg,var(--amarelo),#ff2850);animation:sobe 3s ease-in-out infinite alternate}
+  @keyframes sobe{from{width:78%}to{width:96%}}
+  @keyframes pula{50%{translate:0 -6px}}
+
+  /* card doação */
+  .card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08);border:2px solid #eee}
+  .doar{max-width:1200px;margin:0 auto 50px;padding:0 5vw}
+  .doar .card{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .valor{font-size:44px;font-weight:900;color:var(--verde)}
+  .meta{color:#666;font-weight:700}
+  .barra{height:26px;background:#eee;border-radius:999px;overflow:hidden;margin:14px 0 8px;position:relative}
+  .barra div{height:100%;background:repeating-linear-gradient(45deg,var(--verde2) 0 14px,var(--verde) 14px 28px);width:0;min-width:8px;transition:width .6s}
+  .stats{display:flex;gap:24px;flex-wrap:wrap;font-weight:700;color:#555;font-size:14px}
+  .stats b{display:block;font-size:22px;color:var(--tinta)}
+  .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .opcao{border:2px solid #ddd;border-radius:14px;padding:12px;cursor:pointer;background:#fafafa;text-align:left;font-family:inherit;transition:.15s}
+  .opcao:hover,.opcao.sel{border-color:var(--verde2);background:#eafaf1}
+  .opcao b{display:block;font-size:20px;color:var(--verde)}
+  .opcao small{color:#666;font-size:12px}
+  .pix{margin-top:12px;background:#fff7d6;border:2px dashed #e0b400;border-radius:12px;padding:12px;font-size:14px}
+
+  /* contador */
+  .contador{background:var(--verde);color:#fff;text-align:center;padding:40px 5vw}
+  .contador h2{font-size:clamp(26px,3.5vw,40px)}
+  .fios{font-family:'Baloo 2';font-size:clamp(50px,9vw,110px);font-weight:800;color:var(--amarelo);line-height:1}
+  .contador p{opacity:.85}
+
+  /* razões */
+  section.razoes{max-width:1200px;margin:auto;padding:60px 5vw}
+  .titulo{text-align:center;margin-bottom:34px}
+  .titulo h2{font-size:clamp(30px,4vw,48px);color:var(--verde)}
+  .titulo p{color:#666;font-size:17px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .razao{background:#fff;border-radius:20px;padding:24px;border:2px solid #eee;transition:.2s}
+  .razao:hover{transform:rotate(-1deg) scale(1.02);border-color:var(--amarelo)}
+  .razao .num{font-family:'Baloo 2';font-size:42px;font-weight:800;color:var(--rosa);line-height:1}
+  .razao h3{font-size:22px;margin:6px 0}
+  .razao p{color:#555;line-height:1.45}
+
+  /* antes e depois */
+  .antes{background:#fff;padding:60px 5vw}
+  .ad{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1150px;margin:auto}
+  .ad figure.meta-fig{transform:scale(1.04);z-index:1}
+  .ad .label.ouro{background:linear-gradient(90deg,#ffd23f,#ffef9a,#ffd23f);box-shadow:0 0 18px #ffd23f;animation:pula 1.2s ease-in-out infinite}
+  .peruca{position:absolute;inset:0;width:100%;height:100%;border-radius:20px;pointer-events:none}
+  .peruca .fios{animation:balanca 2.5s ease-in-out infinite;transform-origin:500px 300px}
+  @keyframes balanca{50%{transform:rotate(1.5deg) translateY(-6px)}}
+  .ad figure.meta-fig{outline:5px solid #ffd23f;outline-offset:4px;border-radius:22px}
+  .seta-ad{display:flex;align-items:center;justify-content:center;font-size:40px}
+  .ad figure{position:relative}
+  .ad img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;display:block}
+  .ad figcaption{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(0,0,0,.75);color:#fff;padding:10px;border-radius:12px;font-weight:700;text-align:center}
+  .ad figure:nth-child(2) img{filter:grayscale(.2) sepia(.4)}
+  .ad .label{z-index:3;position:absolute;top:12px;left:12px;background:var(--amarelo);padding:4px 12px;border-radius:999px;font-weight:900}
+
+  /* depoimentos */
+  .depo{max-width:1200px;margin:auto;padding:60px 5vw}
+  .quote{background:#fff;border-radius:20px;padding:22px;border-left:6px solid var(--verde2)}
+  .quote p{font-style:italic;margin-bottom:10px}
+  .quote span{font-weight:900;color:var(--verde);font-size:14px}
+
+  /* faq */
+  .faq{max-width:800px;margin:auto;padding:20px 5vw 60px}
+  details{background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:10px;border:2px solid #eee}
+  summary{font-weight:900;cursor:pointer;font-size:17px}
+  details p{margin-top:10px;color:#555;line-height:1.5}
+
+  /* rodapé galeria */
+  footer{background:var(--tinta);color:#fff;padding:40px 0 20px;overflow:hidden}
+  footer h3{text-align:center;font-size:28px;color:var(--amarelo);margin-bottom:20px}
+  .galeria{display:flex;gap:16px;width:max-content;animation:rola 40s linear infinite}
+  .galeria:hover{animation-play-state:paused}
+  .galeria img{height:180px;width:140px;object-fit:cover;border-radius:16px;border:4px solid #fff;transition:.2s}
+  .galeria img:nth-child(odd){transform:rotate(-4deg)}
+  .galeria img:nth-child(even){transform:rotate(4deg)}
+  .galeria img:nth-child(3n){filter:hue-rotate(90deg) saturate(1.6)}
+  .galeria img:nth-child(4n){transform:scaleX(-1) rotate(3deg)}
+  .galeria img:nth-child(5n){filter:grayscale(1) contrast(1.3)}
+  .galeria img:hover{transform:scale(1.15) rotate(0);z-index:2}
+  @keyframes rola{to{transform:translateX(-50%)}}
+  .mosaico{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;padding:24px 5vw 10px}
+  .mosaico img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:50%;border:2px solid var(--amarelo)}
+  .mosaico img:nth-child(even){transform:rotate(180deg)}
+  .copy{text-align:center;font-size:13px;opacity:.6;padding:20px 5vw 0}
+
+  /* fio caindo */
+  .fio{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:99;animation:cai linear forwards}
+  @keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--verde);color:#fff;padding:14px 22px;border-radius:14px;font-weight:900;z-index:100;transition:.3s;text-align:center;max-width:90vw}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+
+
+  /* áudio da vó */
+  .vovo{max-width:1200px;margin:0 auto 40px;padding:0 5vw}
+  .vovo-box{display:flex;align-items:center;gap:20px;background:var(--amarelo);border-radius:24px;padding:20px 26px;box-shadow:0 8px 0 #e0b400;flex-wrap:wrap}
+  .vovo-box img{width:90px;height:90px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid #fff}
+  .vovo-box h2{font-size:clamp(22px,3vw,32px);line-height:1}
+  .vovo-box p{font-weight:700}
+  .play{width:84px;height:84px;border-radius:50%;border:none;background:var(--rosa);color:#fff;font-size:34px;cursor:pointer;box-shadow:0 6px 0 #c43262;flex-shrink:0;animation:pulsa 1.4s infinite}
+  .play.tocando{animation:none;background:var(--verde2);box-shadow:0 6px 0 var(--verde)}
+  @keyframes pulsa{50%{transform:scale(1.08)}}
+  .onda{display:flex;gap:4px;align-items:center;height:40px;margin-left:auto}
+  .onda i{width:6px;height:10px;background:var(--tinta);border-radius:3px}
+  .tocando-on .onda i{animation:onda .8s ease-in-out infinite}
+  .onda i:nth-child(2n){animation-delay:.2s!important}.onda i:nth-child(3n){animation-delay:.4s!important}
+  @keyframes onda{50%{height:40px}}
+  .play-foto{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:96px;height:96px;font-size:40px}
+  .play-foto + .balao{position:absolute;top:22%;left:50%;transform:translateX(-50%);background:#fff;padding:6px 14px;border-radius:12px;font-weight:900;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  .flutua{position:fixed;right:18px;bottom:18px;z-index:50;width:70px;height:70px;font-size:28px}
+
+
+  /* aniversário */
+  .niver{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f7a4a,#14a35f 55%,#0f7a4a);color:#fff;padding:70px 5vw;text-align:center}
+  .niver::before{content:"🎉 🎂 🎈 💚 🎁 🥳 🎉 🎂 🎈 💚 🎁 🥳 🎉 🎂 🎈 💚 🎁 🥳";position:absolute;top:14px;left:0;right:0;font-size:22px;letter-spacing:10px;opacity:.5;white-space:nowrap}
+  .niver h2{font-size:clamp(40px,7vw,84px);line-height:.95;color:var(--amarelo);text-shadow:0 5px 0 rgba(0,0,0,.2);animation:pula 1.6s ease-in-out infinite}
+  .niver .sub{font-family:'Baloo 2';font-size:clamp(20px,2.6vw,28px);font-weight:700;margin:10px 0 30px}
+  .carta{max-width:760px;margin:auto;background:#fffaf0;color:var(--tinta);border-radius:24px;padding:34px clamp(22px,4vw,46px);text-align:left;box-shadow:0 14px 0 rgba(0,0,0,.15);transform:rotate(-1deg);position:relative}
+  .carta::after{content:"💚";position:absolute;top:-22px;right:26px;font-size:44px}
+  .carta p{font-size:18px;line-height:1.7;margin-bottom:16px}
+  .carta .ass{font-family:'Baloo 2';font-weight:800;font-size:22px;color:var(--verde);text-align:right;margin:0}
+  .niver .fotos{display:flex;justify-content:center;gap:16px;margin-top:34px}
+  .niver .fotos img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top;border:5px solid var(--amarelo)}
+  .niver .fotos img:nth-child(2){transform:translateY(-14px) scale(1.15)}
+
+  @media (max-width:820px){
+    .hero,.doar .card,.ad{grid-template-columns:1fr}
+    .ad figure.meta-fig{transform:none}
+    .grid3{grid-template-columns:1fr}
+    .etq.e1{left:0}.etq.e2{right:0}
+    header .btn{padding:10px 16px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee"><span>🚨 URGENTE: a testa do Véi avançou mais 2cm essa semana 🚨 &nbsp;&nbsp; 💸 Cada R$ 0,25 salva um fio 💸 &nbsp;&nbsp; 🧴 Minoxidil não aceita fiado 🧴 &nbsp;&nbsp; ✈️ Destino: Turquia 🇹🇷 &nbsp;&nbsp; 🪞 O espelho do Véi pediu demissão 🪞</span></div>
+
+<header>
+  <a class="logo" href="#">
+    <!-- logo: caricatura do Véi -->
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#14a35f"/>
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#0f7a4a" stroke-width="3"/>
+      <clipPath id="cLogo"><circle cx="50" cy="50" r="46.5"/></clipPath>
+      <g clip-path="url(#cLogo)">
+        <!-- camiseta -->
+        <path d="M14,100 C16,86 30,80 50,80 C70,80 84,86 86,100 Z" fill="#3f6b55"/>
+        <path d="M40,81 Q50,88 60,81" fill="none" stroke="#2c4d3c" stroke-width="2.5"/>
+        <!-- pescoço -->
+        <rect x="42" y="70" width="16" height="12" fill="#e9b98f"/>
+        <!-- orelhas -->
+        <ellipse cx="22" cy="54" rx="5" ry="8" fill="#e9b98f"/>
+        <ellipse cx="78" cy="54" rx="5" ry="8" fill="#e9b98f"/>
+        <!-- cabeção com testa gigante -->
+        <path d="M24,44 C22,16 36,4 50,4 C64,4 78,16 76,44 C76,62 66,77 50,77 C34,77 24,62 24,44 Z" fill="#f2c9a0"/>
+        <!-- cabelo em M: topete no meio, entradas fundas dos lados -->
+        <path d="M22,48 C17,22 32,0 50,0 C68,0 83,22 78,48 C77,40 75,34 72,30 C71,22 69,15 66,11 C62,20 57,27 50,31 C43,27 38,20 34,11 C31,15 29,22 28,30 C25,34 23,40 22,48 Z" fill="#2a1a10"/>
+        <path d="M42,6 Q50,2 58,6 M38,12 Q50,6 62,12 M46,22 Q50,18 54,22" fill="none" stroke="#4a3020" stroke-width="1.4" stroke-linecap="round"/>
+        <!-- brilho nas entradas -->
+        <ellipse cx="33" cy="25" rx="3" ry="6" fill="#fff" opacity=".75" transform="rotate(20 33 25)"/>
+        <ellipse cx="67" cy="25" rx="3" ry="6" fill="#fff" opacity=".75" transform="rotate(-20 67 25)"/>
+        <path d="M72,16 l1.4,3.6 3.6,1.4 -3.6,1.4 -1.4,3.6 -1.4,-3.6 -3.6,-1.4 3.6,-1.4z" fill="#fff"/>
+        <path d="M28,15 l1,2.6 2.6,1 -2.6,1 -1,2.6 -1,-2.6 -2.6,-1 2.6,-1z" fill="#fff"/>
+        <!-- sobrancelhas grossas -->
+        <path d="M33,42 Q39,37 45,41" fill="none" stroke="#1d1d1f" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M55,41 Q61,37 67,42" fill="none" stroke="#1d1d1f" stroke-width="3.4" stroke-linecap="round"/>
+        <!-- olhinhos apertados -->
+        <path d="M35,48 Q39,45 44,48" fill="none" stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M56,48 Q61,45 65,48" fill="none" stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- narigão -->
+        <path d="M50,49 C47,56 45,60 49,62 C52,63 55,61 53,58" fill="none" stroke="#c98d63" stroke-width="2" stroke-linecap="round"/>
+        <!-- bigodinho ralo -->
+        <path d="M41,65 Q50,62 59,65" fill="none" stroke="#5a3d2b" stroke-width="1.6" stroke-dasharray="1.5 1.5"/>
+        <!-- sorrisinho de canto -->
+        <path d="M41,68 Q49,73 59,67" fill="#c9636e" stroke="#8a3b45" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- bochechas -->
+        <circle cx="33" cy="58" r="4" fill="#ff8a8a" opacity=".35"/>
+        <circle cx="67" cy="58" r="4" fill="#ff8a8a" opacity=".35"/>
+      </g>
+    </svg>
+    <span class="logo-txt"><b>vaquinha do véi</b><small>razões para implantar</small></span>
+  </a>
+  <a href="#doar" class="btn rosa">Doar R$ 0,25</a>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="tag">🧑‍🦲 CAUSA HUMANITÁRIA</span>
+    <h1>Ajude o Véi a <em>recuperar</em> o que o tempo levou</h1>
+    <p class="lead">O <b>Rian</b>, mais conhecido como <b>Véi</b>, tem só 20 e poucos anos, mas a testa dele já tem aposentadoria. Ele precisa de <b>R$ 15.000</b> para um transplante capilar na Turquia antes que o pente vire peça de museu.</p>
+    <a href="#doar" class="btn">Quero salvar um fio 💚</a>
+  </div>
+  <div class="foto-hero">
+    <div class="etq perigo">⚠ ÁREA AFETADA ⚠</div>
+    <div class="foto-wrap">
+      <img src="img/vei1.jpg" alt="O Véi mostrando a testa">
+      <svg class="zona" viewBox="0 0 960 1280" preserveAspectRatio="none" id="zona" aria-label="Área afetada">
+        <defs>
+          <linearGradient id="gradScan" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#00ff9c" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#00ff9c" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#00ff9c" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="clipTesta"><path d="M205,345 C205,235 255,130 345,62 C395,125 395,235 340,335 C295,355 250,355 205,345 Z"/><path d="M805,325 C815,235 795,140 732,62 C678,108 655,205 675,305 C715,335 770,340 805,325 Z"/></clipPath>
+          <path id="entradaE" d="M205,345 C205,235 255,130 345,62 C395,125 395,235 340,335 C295,355 250,355 205,345 Z"/>
+          <path id="entradaD" d="M805,325 C815,235 795,140 732,62 C678,108 655,205 675,305 C715,335 770,340 805,325 Z"/>
+        </defs>
+        <g clip-path="url(#clipTesta)"><rect class="scan" x="150" y="20" width="700" height="70"/></g>
+        <use href="#entradaE" class="area"/>
+        <use href="#entradaD" class="area" style="animation-delay:0s,.8s"/>
+        <g class="entTxt">
+          <text x="298" y="225" text-anchor="middle">ENTRADA</text><text x="298" y="262" text-anchor="middle">Nº 1</text>
+          <text x="738" y="210" text-anchor="middle">ENTRADA</text><text x="738" y="247" text-anchor="middle">Nº 2</text>
+        </g>
+        <path d="M400,200 Q520,150 640,190" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 10"/>
+        <text x="520" y="150" text-anchor="middle" class="entTxt2">avançando ⟷</text>
+        <!-- régua -->
+        <line class="regua" x1="880" y1="55" x2="880" y2="380"/>
+        <line class="regua" x1="855" y1="55" x2="905" y2="55"/>
+        <line class="regua" x1="855" y1="380" x2="905" y2="380"/>
+        <line class="regua" x1="865" y1="135" x2="895" y2="135" style="stroke-width:4"/>
+        <line class="regua" x1="865" y1="217" x2="895" y2="217" style="stroke-width:4"/>
+        <line class="regua" x1="865" y1="298" x2="895" y2="298" style="stroke-width:4"/>
+        <g transform="translate(838 218) rotate(-90)">
+          <rect x="-135" y="-30" width="270" height="44" rx="10" fill="#ffd23f"/>
+          <text class="reguaTxt" text-anchor="middle" y="4">TESTA: 4 PALMOS</text>
+        </g>
+        <!-- brilhos -->
+        <g class="brilhoTesta"><path d="M560,105 l12,33 33,12 -33,12 -12,33 -12,-33 -33,-12 33,-12z" fill="#fff"/></g>
+        <g class="brilhoTesta" style="animation-delay:.8s;transform-origin:380px 220px"><path d="M380,195 l8,20 20,8 -20,8 -8,20 -8,-20 -20,-8 20,-8z" fill="#fff"/></g>
+      </svg>
+      <div class="laudo">
+        🩺 <b>LAUDO:</b> calvície nível <b>Turquia</b><br>
+        Território perdido: <b id="pctTesta">87%</b>
+        <div class="medidor"><i></i></div>
+      </div>
+    </div>
+    <div class="etq e1">🌵 entrada desmatada</div>
+    <div class="etq e2">📶 sinal de Wi-Fi: excelente</div>
+    <div class="etq e3">✋ mão de contenção</div>
+  </div>
+</section>
+
+<section class="vovo">
+  <div class="vovo-box" id="vovoBox">
+    <button class="play" data-play aria-label="Ouvir a vó">▶</button>
+    <img src="img/vei2.jpg" alt="">
+    <div>
+      <h2>🔊 A VÓ DEU O PARECER TÉCNICO</h2>
+      <p>Ouça o que a vó achou do cabelo do Véi. Laudo oficial da família.</p>
+    </div>
+    <div class="onda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="doar" id="doar">
+  <div class="card">
+    <div>
+      <div class="meta">Arrecadado até agora</div>
+      <div class="valor" id="arrecadado">R$ 0,25</div>
+      <div class="meta">de R$ 15.000,00 · faltam <span id="falta">R$ 14.999,75</span></div>
+      <div class="barra"><div id="progresso"></div></div>
+      <div class="stats">
+        <div><b id="pct">0,0017%</b>da meta</div>
+        <div><b id="doadores">1</b>doador (a mãe dele)</div>
+        <div><b id="fiosSalvos">1</b>fio salvo</div>
+      </div>
+      <div class="pix">
+        <b>🔑 Chave PIX:</b> pede pro Véi pessoalmente. Ele é fácil de achar: é só procurar o reflexo do sol.
+      </div>
+    </div>
+    <div>
+      <h3 style="font-size:24px;color:var(--verde)">Escolha sua contribuição</h3>
+      <div class="opcoes">
+        <button class="opcao sel" data-v="0.25"><b>R$ 0,25</b><small>1 fio · nível “tô junto”</small></button>
+        <button class="opcao" data-v="1"><b>R$ 1,00</b><small>4 fios · uma sobrancelha extra</small></button>
+        <button class="opcao" data-v="5"><b>R$ 5,00</b><small>20 fios · um topete de formiga</small></button>
+        <button class="opcao" data-v="10"><b>R$ 10,00</b><small>40 fios · franja de respeito</small></button>
+      </div>
+      <button class="btn rosa" id="btnDoar" style="width:100%">Doar e salvar fios 🧑‍🦲➡️👨</button>
+      <p style="font-size:12px;color:#888;margin-top:10px">* Valores simbólicos. Nenhum fio foi prometido de verdade. Resultados podem variar de “careca” a “careca com esperança”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contador">
+  <h2>Fios perdidos desde que você abriu essa página</h2>
+  <div class="fios" id="perdidos">0</div>
+  <p>Média científica estimada por especialistas que nunca existiram.</p>
+</section>
+
+<section class="razoes">
+  <div class="titulo">
+    <h2>Razões para acreditar (no cabelo do Véi)</h2>
+    <p>Porque todo mundo merece um segundo começo. E o Véi merece um segundo couro cabeludo.</p>
+  </div>
+  <div class="grid3">
+    <div class="razao"><div class="num">01</div><h3>Economia de energia</h3><p>Em dias de sol a testa do Véi reflete tanto que já desligaram dois postes da rua dele.</p></div>
+    <div class="razao"><div class="num">02</div><h3>Aeroporto confuso</h3><p>Aviões tentaram pousar na cabeça dele confundindo com pista. O caso está na ANAC.</p></div>
+    <div class="razao"><div class="num">03</div><h3>Segurança pública</h3><p>Ele cobre a entrada com a mão em toda foto (prova na foto acima). O Véi não tem mais mãos livres pra viver.</p></div>
+    <div class="razao"><div class="num">04</div><h3>A entrada virou saída</h3><p>A testa já tem CEP próprio, IPTU e duas faixas de trânsito.</p></div>
+    <div class="razao"><div class="num">05</div><h3>O pente tá triste</h3><p>Desempregado há meses. Ele merece voltar ao mercado de trabalho.</p></div>
+    <div class="razao"><div class="num">06</div><h3>Ele ainda é novo</h3><p>Chamam de “Véi” há anos por causa da testa. Queremos que o apelido volte a ser só carinho.</p></div>
+  </div>
+</section>
+
+<section class="antes">
+  <div class="titulo">
+    <h2>A linha do tempo da tragédia</h2>
+    <p>Documentação oficial do avanço da fronteira capilar.</p>
+  </div>
+  <div class="ad">
+    <figure><span class="label">ANTES</span><img src="img/vei2.jpg" alt="Véi antes"><button class="play play-foto" data-play aria-label="Ouvir a vó">▶</button><span class="balao">aperta e ouve a vó 👵</span><figcaption>Ainda havia esperança. E um topete.</figcaption></figure>
+    <figure><span class="label">AGORA</span><img src="img/vei1.jpg" alt="Véi agora"><figcaption>A mão segurando o que resta. Ajude.</figcaption></figure>
+    <figure class="meta-fig"><span class="label ouro">✨ 🎯 OBJETIVO (R$ 15 MIL) ✨</span><img src="img/vei-depois.png" alt="O Véi depois, com cabelo"></figure>
+  </div>
+</section>
+
+<section class="depo">
+  <div class="titulo"><h2>Depoimentos</h2></div>
+  <div class="grid3">
+    <div class="quote"><p>“Perguntei se ele tava de boné. Era a testa.”</p><span>— Amigo que preferiu não se identificar</span></div>
+    <div class="quote"><p>“Já usei a testa do Véi como espelho pra me arrumar. Funciona.”</p><span>— Prima do Véi</span></div>
+    <div class="quote"><p>“Doei R$ 0,25 e senti que mudei uma vida. Ou um fio.”</p><span>— Doador nº 1</span></div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="titulo"><h2>Perguntas frequentes</h2></div>
+  <details><summary>Por que 15 mil?</summary><p>Transplante capilar + passagem pra Turquia + um boné reserva caso dê errado.</p></details>
+  <details><summary>Posso doar só 25 centavos?</summary><p>Pode e deve. 25 centavos = 1 fio. O Véi aceita até moeda achada no sofá.</p></details>
+  <details><summary>E se não bater a meta?</summary><p>O dinheiro vai todo pra protetor solar fator 100 pra testa.</p></details>
+  <details><summary>O Véi sabe desse site?</summary><p>Agora sabe. 💚</p></details>
+</section>
+
+<section class="niver" id="parabens">
+  <h2>FELIZ ANIVERSÁRIO, VÉI! 🎂</h2>
+  <p class="sub">Brincadeiras à parte (só um pouquinho)…</p>
+  <div class="carta">
+    <p>Rian, meu amigo, o site inteiro foi zoando sua testa, mas essa parte aqui é séria: <b>feliz aniversário!</b> 🎉</p>
+    <p>Você é daquelas pessoas raras que fazem qualquer lugar ficar mais leve só por estar ali. É o amigo que ri junto, que aguenta as zoeiras (inclusive esta, que foi longe demais 😅), que aparece quando precisa e que nunca deixa ninguém pra trás. Ter você por perto é sorte, e eu sei bem disso.</p>
+    <p>Que esse novo ano venha cheio de saúde, de conquistas, de paz e de motivos pra você sorrir daquele jeito torto que só você tem. Que seus sonhos andem mais rápido que as suas entradas, e que nunca te falte gente que te ame do jeito que você merece, porque você merece muito.</p>
+    <p>Com cabelo ou sem cabelo, com franja ou com testa de pista de pouso, você continua sendo uma das melhores pessoas que eu conheço. Obrigado pela amizade, pelas risadas e por ser exatamente quem você é.</p>
+    <p>Te amo, irmão. Parabéns, Véi! 💚</p>
+    <p class="ass">— seu amigo Kessix que fez um site inteiro pra você</p>
+  </div>
+  <div class="fotos"><img src="img/vei2.jpg" alt=""><img src="img/vei-depois.png" alt=""><img src="img/vei1.jpg" alt=""></div>
+</section>
+
+<footer>
+  <h3>🧑‍🦲 Galeria Oficial do Véi 🧑‍🦲</h3>
+  <div class="galeria" id="galeria"></div>
+  <div class="mosaico" id="mosaico"></div>
+  <p class="copy">Vaquinha do Véi © 2026 · Feito com amor e zero folículos · Isto é um meme entre amigos 💚</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+<button class="play flutua" data-play aria-label="Ouvir a vó">👵</button>
+<audio id="audioVovo" preload="auto"><source src="audio/vovo.mp3" type="audio/mpeg"></audio>
+
+<script>
+  const META = 15000;
+  let total = 0.25, doadores = 1, escolhido = 0.25;
+  const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+  function atualiza(){
+    const pct = total / META * 100;
+    document.getElementById('arrecadado').textContent = brl(total);
+    document.getElementById('falta').textContent = brl(Math.max(0, META - total));
+    document.getElementById('pct').textContent = pct.toLocaleString('pt-BR',{maximumFractionDigits:4}) + '%';
+    document.getElementById('progresso').style.width = Math.min(100,pct) + '%';
+    document.getElementById('doadores').textContent = doadores;
+    document.getElementById('fiosSalvos').textContent = Math.round(total / 0.25);
+  }
+  atualiza();
+
+  document.querySelectorAll('.opcao').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.opcao').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel'); escolhido = +b.dataset.v;
+  });
+
+  const frases = [
+    'Obrigado! Um fio acabou de nascer na testa do Véi 🌱',
+    'O Véi sentiu um formigamento na cabeça. É você! 💚',
+    'Fio salvo! O pente mandou um abraço 🪮',
+    'Doação recebida. O sol já reflete 0,001% menos 🌞',
+    'Turquia ficou 25 centavos mais perto ✈️'
+  ];
+  const toast = document.getElementById('toast');
+  document.getElementById('btnDoar').onclick = () => {
+    total += escolhido; doadores++; atualiza();
+    chuva(Math.min(40, Math.round(escolhido / 0.25) * 3));
+    toast.textContent = frases[Math.floor(Math.random()*frases.length)];
+    toast.classList.add('on'); clearTimeout(toast.t);
+    toast.t = setTimeout(() => toast.classList.remove('on'), 2600);
+  };
+
+  function chuva(n){
+    for(let i=0;i<n;i++){
+      const f = document.createElement('div');
+      f.className = 'fio';
+      f.textContent = ['〰️','➰','💇','🧴','🪮'][Math.floor(Math.random()*5)];
+      f.style.left = Math.random()*100 + 'vw';
+      f.style.animationDuration = (2 + Math.random()*2) + 's';
+      f.style.animationDelay = Math.random()*0.6 + 's';
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 5000);
+    }
+  }
+
+  // contador de fios perdidos
+  let perdidos = 0;
+  setInterval(() => { perdidos += Math.floor(Math.random()*3)+1; document.getElementById('perdidos').textContent = perdidos.toLocaleString('pt-BR'); }, 700);
+
+  // rodapé: várias fotos do Véi
+  const fotos = ['img/vei1.jpg','img/vei2.jpg','img/vei-depois.png'];
+  const gal = document.getElementById('galeria');
+  const imgs = [];
+  for(let i=0;i<14;i++) imgs.push(`<img src="${fotos[i%3]}" alt="Véi #${i+1}">`);
+  gal.innerHTML = imgs.join('') + imgs.join(''); // duplicado p/ loop infinito
+  document.getElementById('mosaico').innerHTML =
+    Array.from({length:48},(_,i)=>`<img src="${fotos[i%3]}" alt="">`).join('');
+
+  // áudio da vó
+  const audio = document.getElementById('audioVovo');
+  const botoes = document.querySelectorAll('[data-play]');
+  const box = document.getElementById('vovoBox');
+  function estado(tocando){
+    botoes.forEach(b => { b.classList.toggle('tocando', tocando); if(!b.classList.contains('flutua')) b.textContent = tocando ? '❚❚' : '▶'; });
+    box.classList.toggle('tocando-on', tocando);
+  }
+  botoes.forEach(b => b.onclick = () => {
+    if(audio.paused){ audio.currentTime = audio.ended ? 0 : audio.currentTime; audio.play().catch(()=>{ toast.textContent='A vó ainda não mandou o áudio 👵'; toast.classList.add('on'); setTimeout(()=>toast.classList.remove('on'),2500); }); }
+    else audio.pause();
+  });
+  audio.onplay = () => { estado(true); chuva(15); };
+  audio.onpause = audio.onended = () => estado(false);
+  // área afetada
+  const msgsTesta = ['Diagnóstico: a testa está avançando 🚨','Encostou na área afetada. Lave as mãos 🧼','Detectado: 0 fios por cm² 🔬','Essa área é protegida pelo IBAMA 🌵','Satélite da NASA confirmou: dá pra ver do espaço 🛰️'];
+  document.getElementById('zona').onclick = () => {
+    toast.textContent = msgsTesta[Math.floor(Math.random()*msgsTesta.length)];
+    toast.classList.add('on'); clearTimeout(toast.t);
+    toast.t = setTimeout(() => toast.classList.remove('on'), 2600);
+  };
+  let pctT = 87;
+  setInterval(() => { pctT = Math.min(99, pctT + (Math.random() < .5 ? 1 : 0)); document.getElementById('pctTesta').textContent = pctT + '%'; }, 4000);
+</script>
+</body>
+</html>
