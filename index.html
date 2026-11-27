@@ -148,7 +148,8 @@
 
   /* fio caindo */
   .fio{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:99;animation:cai linear forwards}
-  @keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+  .fio.confete{border-radius:2px}
+  @keyframes cai{25%{transform:translate(calc(var(--x) * -.5),28vh) rotate(calc(var(--r) * .25))}50%{transform:translate(var(--x),55vh) rotate(calc(var(--r) * .5))}to{transform:translate(calc(var(--x) * .3),110vh) rotate(var(--r))}}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--verde);color:#fff;padding:14px 22px;border-radius:14px;font-weight:900;z-index:100;transition:.3s;text-align:center;max-width:90vw}
   .toast.on{transform:translateX(-50%) translateY(0)}
 
@@ -449,27 +450,66 @@
     'O Véi sentiu um formigamento na cabeça. É você! 💚',
     'Fio salvo! O pente mandou um abraço 🪮',
     'Doação recebida. O sol já reflete 0,001% menos 🌞',
-    'Turquia ficou 25 centavos mais perto ✈️'
+    'Turquia ficou 25 centavos mais perto ✈️',
+    'A entrada nº 1 recuou 0,0001 mm. Histórico! 📏',
+    'O shampoo do Véi voltou a ter função 🧴',
+    'Parabéns! Você é oficialmente padrinho de um folículo 👶',
+    'O boné do Véi está tremendo de medo do desemprego 🧢',
+    'Mais uma doação dessas e ele pode usar franja em 2087 📅',
+    'O cabeleireiro do Véi chorou de emoção 😭✂️',
+    'Sua doação foi convertida em 1 (um) fio. Use com sabedoria 🧙',
+    'A NASA perdeu o ponto de referência na testa do Véi 🛰️',
+    'Alerta: risco de o Véi precisar de pente de novo 🚨',
+    'A vó aprovou sua doação 👵👍',
+    'Fio implantado com sucesso. Nome dele: Jorge 🧔',
+    'Os aviões já não confundem mais a testa com pista ✈️🚫',
+    'Você acaba de devolver 0,25% da autoestima do Véi 💅',
+    'O vento já consegue bagunçar 1 fio do Véi 🌬️',
+    'O Véi já pode tirar a mão da testa nas fotos por 0,3 segundos 📸',
+    'Doação confirmada. O espelho pediu pra voltar ao trabalho 🪞',
+    'Tá vendo aquele brilho? Diminuiu. Obrigado 🕶️',
+    'O gel de cabelo do Véi saiu da validade esperando. Mas agora vai! 💪',
+    'Os fios da sobrancelha estão sendo transferidos pra cima ⬆️',
+    'Esse fio vai se chamar com o seu nome 🏷️'
   ];
+  let ultimaFrase = -1;
+  function fraseNova(){
+    let i; do { i = Math.floor(Math.random()*frases.length); } while(i === ultimaFrase);
+    ultimaFrase = i; return frases[i];
+  }
   const toast = document.getElementById('toast');
   document.getElementById('btnDoar').onclick = () => {
     total += escolhido; doadores++; atualiza();
-    chuva(Math.min(40, Math.round(escolhido / 0.25) * 3));
-    toast.textContent = frases[Math.floor(Math.random()*frases.length)];
+    chuva(Math.min(70, 25 + Math.round(escolhido / 0.25) * 2));
+    toast.textContent = fraseNova();
     toast.classList.add('on'); clearTimeout(toast.t);
     toast.t = setTimeout(() => toast.classList.remove('on'), 2600);
   };
 
+  const emojisChuva = ['🧑‍🦲','💇','🪮','🧴','🧢','✂️','💈','🥚','🎱','🌞','🪞','👵','🎉','🥳','💸','🦲','🧔','🎊','✨','🐄'];
+  const coresConfete = ['#ffd23f','#ff5c8a','#14a35f','#3fa7ff','#ff8a3d','#b26bff','#ffffff'];
   function chuva(n){
     for(let i=0;i<n;i++){
       const f = document.createElement('div');
-      f.className = 'fio';
-      f.textContent = ['〰️','➰','💇','🧴','🪮'][Math.floor(Math.random()*5)];
+      const confete = Math.random() < .55;
+      f.className = confete ? 'fio confete' : 'fio';
+      if(confete){
+        const c = coresConfete[Math.floor(Math.random()*coresConfete.length)];
+        f.style.background = c;
+        f.style.width = (6 + Math.random()*8) + 'px';
+        f.style.height = (10 + Math.random()*10) + 'px';
+        if(Math.random() < .3) f.style.borderRadius = '50%';
+      } else {
+        f.textContent = emojisChuva[Math.floor(Math.random()*emojisChuva.length)];
+        f.style.fontSize = (22 + Math.random()*22) + 'px';
+      }
       f.style.left = Math.random()*100 + 'vw';
-      f.style.animationDuration = (2 + Math.random()*2) + 's';
-      f.style.animationDelay = Math.random()*0.6 + 's';
+      f.style.setProperty('--x', (Math.random()*200 - 100) + 'px');
+      f.style.setProperty('--r', (Math.random()*1440 - 720) + 'deg');
+      f.style.animationDuration = (2.2 + Math.random()*2.3) + 's';
+      f.style.animationDelay = Math.random()*0.8 + 's';
       document.body.appendChild(f);
-      setTimeout(() => f.remove(), 5000);
+      setTimeout(() => f.remove(), 6000);
     }
   }
 
